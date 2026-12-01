@@ -56,18 +56,43 @@ public:
 		}
 		arr[size++] = value;
 	}
-	T get (int i) const{
-		if (i<0 || i>=size) {
+	// Removes the last element
+	void pop() {
+		if (size == 0) {
+			throw out_of_range("Cannot pop from an empty Dynamic Array");
+		}
+		size--;
+	}
+	T get(int i) const {
+		if (i < 0 || i >= size) {
 			throw out_of_range("Get index is out of Range (Dynamic Array)");
 		}
-		else {
-			return arr[i];
-		}
+		return arr[i];
 	}
-	int getSize() const{
+	// Overwrites the element at index i
+	void set(int i, T value) {
+		if (i < 0 || i >= size) {
+			throw out_of_range("Set index is out of Range (Dynamic Array)");
+		}
+		arr[i] = value;
+	}
+	// Read/write access: data[i] = x; swap(data[i], data[j]);
+	T& operator[](int i) {
+		if (i < 0 || i >= size) {
+			throw out_of_range("Index is out of Range (Dynamic Array)");
+		}
+		return arr[i];
+	}
+	const T& operator[](int i) const {
+		if (i < 0 || i >= size) {
+			throw out_of_range("Index is out of Range (Dynamic Array)");
+		}
+		return arr[i];
+	}
+	int getSize() const {
 		return this->size;
 	}
-	bool isEmpty() const{
+	bool isEmpty() const {
 		return size == 0;
 	}
 };
