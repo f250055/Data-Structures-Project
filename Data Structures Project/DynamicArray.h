@@ -95,4 +95,13 @@ public:
 	bool isEmpty() const {
 		return size == 0;
 	}
+	void deleteAt(int i) {
+		if (i<0 || i>=size) {
+			throw out_of_range("Index out of Bound");
+		}
+		for (int j = i;j < size-1;j++) {
+			arr[j] = arr[j + 1];
+		}
+		size--;
+	}
 };

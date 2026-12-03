@@ -78,7 +78,7 @@ public:
 		}
 		T maxValue = data[1];
 		data[1] = data[data.getSize() - 1];
-		data.pop_back();
+		data.pop();
 		if (!isEmpty()) {
 			heapifyDown(1);
 		}
