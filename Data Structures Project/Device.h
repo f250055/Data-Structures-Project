@@ -23,9 +23,9 @@ public:
 	int getPriority() const;
 	bool getIsShiftable() const;
 	double getTotalUsageKWh() const;
+	friend ostream& operator<<(ostream& out, const Device& d);
 
 	void setRoomId(int roomId);
-
 	void updateUsage(double kWh);
 	string toString() const;
 };

@@ -1,4 +1,6 @@
 #pragma once
+#include<string>
+using namespace std;
 class EnergyReading {
 private:
 	int deviceId;
@@ -17,4 +19,5 @@ public:
 
 	long int getTimestamp() const;
 	double getConsumption() const;
+	string toString() const;
 };

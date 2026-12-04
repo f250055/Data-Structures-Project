@@ -67,3 +67,7 @@ string Device::toString() const {
 		<< " , " << setprecision(2) << totalUsage << " kWh";
 	return out.str();
 }
+ostream& operator<<(ostream& out, const Device& d) {
+	out << d.toString();
+	return out;
+}

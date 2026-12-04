@@ -1,5 +1,6 @@
 #include "EnergyReading.h"
-
+#include<iomanip>
+#include<sstream>
 EnergyReading::EnergyReading(){
 	this->deviceId = -1;
 	this->timestamp = -1;
@@ -29,4 +30,10 @@ long int EnergyReading::getTimestamp() const{
 }
 double EnergyReading::getConsumption() const {
 	return consumptionKWH;
+}
+string EnergyReading::toString() const {
+	ostringstream out;
+	out << "Hour " << timestamp << " , Device " << deviceId
+		<< " , " << fixed << setprecision(2) << consumptionKWH << " kWh";
+	return out.str();
 }
