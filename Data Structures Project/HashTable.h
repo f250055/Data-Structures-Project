@@ -146,6 +146,23 @@ public:
 	int getSize() const {
 		return size;
 	}
+	V* search(const K& key) {
+		for (Node* cur = table[hash(key)]; cur != nullptr; cur = cur->next) {
+			if (cur->key == key) {
+				return &cur->value;
+			}
+		}
+		return nullptr;
+	}
+
+	const V* search(const K& key) const {
+		for (Node* cur = table[hash(key)]; cur != nullptr; cur = cur->next) {
+			if (cur->key == key) {
+				return &cur->value;
+			}
+		}
+		return nullptr;
+	}
 
 	bool isEmpty() const {
 		return size == 0;
