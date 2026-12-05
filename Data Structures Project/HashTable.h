@@ -3,36 +3,38 @@
 #include<string>
 using namespace std;
 
-template <typename T>
+// Hash table with separate chaining. Maps a key K to a value V.
+template <typename K, typename V>
 class HashTable {
 private:
 	struct Node {
-		T value;
+		K key;
+		V value;
 		Node* next;
-		Node(const T& v, Node* n) : value(v), next(n) {}
+		Node(const K& k, const V& v, Node* n) : key(k), value(v), next(n) {}
 	};
 	Node** table;
 	int capacity;
 	int size;
 
-	static unsigned long long prehash(int v) {
-		return (unsigned long long)v;     // negatives values are also wrapped 
+	// Prehash: turn a key into a number
+	static unsigned long long prehash(int k) {
+		return (unsigned long long)k;
 	}
-	static unsigned long long prehash(const string& v) {
+	static unsigned long long prehash(const string& k) {
 		unsigned long long h = 0;
-		for (char c : v) {
+		for (char c : k) {
 			h = h * 31 + c;
 		}
 		return h;
 	}
 
-
-	int hash(const T& value) const {
-		return (int)(prehash(value) % capacity);
+	// 
+	int hash(const K& key) const {
+		return (int)(prehash(key) % capacity);
 	}
 
-	// Deletes every node, leaves the table array allocated and empty
-	
+	// Deletes every node
 	void clear() {
 		for (int i = 0; i < capacity; i++) {
 			Node* cur = table[i];
@@ -46,20 +48,21 @@ private:
 		size = 0;
 	}
 
-	// Copies all nodes of other into the table the object called
+	// copies from a table
 	void copyFrom(const HashTable& other) {
 		for (int i = 0; i < other.capacity; i++) {
 			for (Node* cur = other.table[i]; cur != nullptr; cur = cur->next) {
-				table[i] = new Node(cur->value, table[i]);
+				table[i] = new Node(cur->key, cur->value, table[i]);
 			}
 		}
 		size = other.size;
 	}
 
 public:
-	HashTable(int cap = 30) {
-		if (cap <= 0) 
-			cap = 30;
+	HashTable(int cap = 101) {
+		if (cap <= 0) {
+			cap = 101;
+		}
 		capacity = cap;
 		size = 0;
 		table = new Node * [capacity];
@@ -67,8 +70,7 @@ public:
 			table[i] = nullptr;
 		}
 	}
-
-	// Deep Copy 
+	// deep copy
 	HashTable(const HashTable& other) {
 		capacity = other.capacity;
 		size = 0;
@@ -99,34 +101,46 @@ public:
 		delete[] table;
 	}
 
-	// Returns false if an equal value is already stored
-	bool insert(const T& value) {
-		if (contains(value)) {
+	bool insert(const K& key, const V& value) {
+		if (contains(key)) {
 			return false;
 		}
-		int idx = hash(value);
-		table[idx] = new Node(value, table[idx]);
+		int idx = hash(key);
+		table[idx] = new Node(key, value, table[idx]);
 		size++;
 		return true;
 	}
 
-	bool contains(const T& value) const {
-		for (Node* cur = table[hash(value)]; cur != nullptr; cur = cur->next) {
-			if (cur->value == value) {
-				return true;
+	V* search(const K& key) {
+		for (Node* cur = table[hash(key)]; cur != nullptr; cur = cur->next) {
+			if (cur->key == key) {
+				return &cur->value;
 			}
 		}
-		return false;
+		return nullptr;
 	}
 
-	// Returns false if the value was not found
+	const V* search(const K& key) const {
+		for (Node* cur = table[hash(key)]; cur != nullptr; cur = cur->next) {
+			if (cur->key == key) {
+				return &cur->value;
+			}
+		}
+		return nullptr;
+	}
 
-	bool remove(const T& value) {
-		int idx = hash(value);
+	// True if the key exists
+	bool contains(const K& key) const {
+		return search(key) != nullptr;
+	}
+
+	// Remove the pair with this key. Returns false if the key was not found.
+	bool remove(const K& key) {
+		int idx = hash(key);
 		Node* cur = table[idx];
 		Node* prev = nullptr;
 		while (cur != nullptr) {
-			if (cur->value == value) {
+			if (cur->key == key) {
 				if (prev == nullptr) {
 					table[idx] = cur->next;    // removing the head
 				}
@@ -146,23 +160,6 @@ public:
 	int getSize() const {
 		return size;
 	}
-	V* search(const K& key) {
-		for (Node* cur = table[hash(key)]; cur != nullptr; cur = cur->next) {
-			if (cur->key == key) {
-				return &cur->value;
-			}
-		}
-		return nullptr;
-	}
-
-	const V* search(const K& key) const {
-		for (Node* cur = table[hash(key)]; cur != nullptr; cur = cur->next) {
-			if (cur->key == key) {
-				return &cur->value;
-			}
-		}
-		return nullptr;
-	}
 
 	bool isEmpty() const {
 		return size == 0;
@@ -174,11 +171,12 @@ public:
 
 	void display() const {
 		for (int i = 0; i < capacity; i++) {
-			if (table[i] == nullptr) 
+			if (table[i] == nullptr) {
 				continue;
+			}
 			cout << "[" << i << "]";
 			for (Node* cur = table[i]; cur != nullptr; cur = cur->next) {
-				cout << " -> " << cur->value;
+				cout << " -> " << cur->key;
 			}
 			cout << endl;
 		}

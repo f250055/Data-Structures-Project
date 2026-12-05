@@ -250,7 +250,7 @@ void EnergyMindSystem::generateReport(long t1, long t2) {
 	cout << "Total usage     : " << allTotal << " kWh (all time), "
 		<< windowTotal << " kWh in the window (" << windowReadings.getSize() << " readings)\n";
 
-	cout << "\n-- Rooms (peak hourly load in the window) --\n";
+	cout << "\nRooms (peak hourly load in the window)\n";
 	cout << left << setw(12) << "Room" << right << setw(10) << "Peak kW" << setw(12) << "Capacity kW"
 		<< setw(10) << "Util %" << "  Status\n";
 	for (int i = 0; i < rooms.getSize(); i++) {
